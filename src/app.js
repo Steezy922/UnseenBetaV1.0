@@ -127,8 +127,8 @@
   const updates = [{
     id: "biggest-upgrade-yet",
     title: "The Biggest Upgrade Yet",
-    summary: "Added 100+ new games, working links, Link Vault saving, new backgrounds, and many more upgrades.",
-    added: ["100+ new games", "New Backgrounds", "Working links", "Link Vault saving", "Many more upgrades"],
+    summary: "Added 20+ new games, working links, Link Vault saving, new backgrounds, and many more upgrades.",
+    added: ["20+ new games", "New Backgrounds", "Working links", "Link Vault saving", "Many more upgrades"],
     fixed: ["Fixed background flickering and screen spinning", "Overhauled Theme System Completely! Featuring New Backgrounds, Trails, And More!"],
     removed: ["Minecraft (Took Up Too Much Space)","Kanye West"]
   }];
