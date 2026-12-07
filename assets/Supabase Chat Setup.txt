@@ -1,0 +1,113 @@
+SUPABASE CHAT SETUP - UNSEEN COMMUNITY
+
+1. Create a Supabase project
+   - Go to https://supabase.com/dashboard and sign in or create an account.
+   - Select New project, choose an organization, enter a project name, set a
+     strong database password, and select a region close to your users.
+   - The Free plan is suitable for trying the chat, subject to current quotas.
+
+2. Choose the project options
+   - Keep the default PostgreSQL database.
+   - Enable the Data API.
+   - Leave automatic exposure of new tables off; the setup SQL grants the
+     permissions the chat needs.
+   - Automatic RLS setup can remain off; the SQL enables RLS and adds policies.
+
+3. Configure authentication
+   - In the Supabase dashboard, open Authentication > Sign In / Providers.
+   - Enable Email.
+   - In Authentication settings, turn off Confirm email if people should be
+     able to create accounts without an email. Those accounts use a private
+     internal address and cannot receive password-recovery emails.
+   - If a person enters an email during signup, email confirmation follows this
+     project setting.
+
+4. Run the chat database setup
+   - Open SQL Editor in the Supabase dashboard.
+   - Open supabase-chat.sql in the root of this project and copy its contents.
+   - Paste the SQL into a new query and run it.
+   - Run the entire file, not just the owner-assignment SQL below. It creates
+     the chat tables, private username-login lookup, access policies, owner
+     setup, and Realtime publication entries. It also creates profiles and
+     login records for existing accounts that have a valid username in their
+     signup metadata. If the SQL is updated later, run the updated script.
+
+5. Find the Supabase values for the site
+   - In the dashboard, open Project Settings > API.
+   - Copy the Project URL.
+   - Copy the publishable key (or the legacy anon/public key). These are browser
+     keys. Never use the service_role key or any secret key in website code.
+   - Open src/chat.js in this project and set:
+       SUPABASE_URL = your Project URL
+       SUPABASE_ANON_KEY = your publishable or anon/public key
+       GIPHY_API_KEY = your GIPHY API key
+   - The Supabase URL and public key are used by the browser to connect to your
+     project. Row Level Security in the SQL protects the chat data.
+
+6. Deploy username sign-in
+   - Install the Supabase CLI for Windows using the official guide:
+     https://supabase.com/docs/guides/cli/getting-started
+   - Open PowerShell in this project folder and run:
+       supabase login
+       supabase link --project-ref YOUR_PROJECT_REF
+       supabase functions deploy chat-auth
+   - Find YOUR_PROJECT_REF in the Project URL: it is the part between
+     https:// and .supabase.co.
+   - Edge Functions receive the Supabase URL, anon key, and service-role key
+     from the project environment. If the function reports a missing
+     SUPABASE_ANON_KEY, add the project's anon/publishable key as that function
+     secret. Never put the service-role key in site code or share it.
+   - The function reads a private username-to-auth lookup so username sign-in
+     does not expose anyone's email address. The owner SQL cannot replace this
+     deploy step.
+
+7. Get a GIPHY API key (optional)
+   - Visit https://developers.giphy.com/ and sign in.
+   - Create an app/API key and copy the key into GIPHY_API_KEY in src/chat.js.
+   - GIF search will not work until this is set. The chat supports GIPHY GIFs,
+     not general image uploads.
+
+8. Set up the owner account before inviting people
+   - Run the site locally or in a private preview.
+   - Create an account with the exact username Steezy.
+   - Username sign-in and email-less signup require the updated database SQL
+     and the deployed chat-auth function.
+   - In Supabase SQL Editor, run:
+
+       update public.chat_settings
+       set owner_id = (
+         select id from public.chat_profiles where username = 'Steezy'
+       )
+       where id = true;
+
+   - Check the owner was assigned:
+
+       select settings.owner_id, profile.username
+       from public.chat_settings as settings
+       join public.chat_profiles as profile on profile.id = settings.owner_id
+       where settings.id = true;
+
+   - Do not open public sign-up until the owner account is assigned.
+
+9. Publish and test
+   - Publish the static site using your normal hosting provider.
+   - Sign in and test a channel message and friend request.
+   - Supabase Free has quotas and inactive projects may pause; see
+     https://supabase.com/pricing for current plan details.
+
+Troubleshooting
+   - If the error says "relation public.chat_settings does not exist" and
+     points to "update public.chat_settings", you ran the owner-assignment
+     snippet before the schema. Creating an account does not create this table.
+     In the SQL Editor for the same project as SUPABASE_URL, run the entire
+     supabase-chat.sql file from the project root first. Verify it with:
+       select to_regclass('public.chat_settings');
+     It must return public.chat_settings. Then create the Steezy account and
+     run assets/Steezy Owner Setup SQL.txt.
+   - If chat setup is not recognized, check that the URL and public key in
+     src/chat.js have no extra spaces or quote changes.
+   - If username sign-in says it is not set up, run the updated
+     supabase-chat.sql and deploy the chat-auth Edge Function.
+   - If tables or permissions are missing, rerun supabase-chat.sql and check
+     the Supabase SQL Editor output for errors.
+   - Never share or publish a database password, service_role key, or secret key.

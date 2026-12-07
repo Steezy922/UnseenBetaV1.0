@@ -1,0 +1,10 @@
+update public.chat_settings
+set owner_id = (
+  select id from public.chat_profiles where username = 'Steezy'
+)
+where id = true;
+
+select settings.owner_id, profile.username
+from public.chat_settings as settings
+join public.chat_profiles as profile on profile.id = settings.owner_id
+where settings.id = true;
