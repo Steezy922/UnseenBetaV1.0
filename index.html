@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08080b">
+    <meta name="description" content="Unseen Unblocker">
+    <title>Unseen Unblocker</title>
+    <link id="site-favicon" rel="icon" href="assets/img/favicons/Sitelogo.png?v=20261116-4">
+    <link rel="stylesheet" href="src/styles.css?v=20261207-6">
+    <script src="src/links.js?v=20261203-1" defer></script>
+    <script src="src/games.js?v=20261203-1" defer></script>
+    <script src="src/music.js?v=20261203-2" defer></script>
+    <script src="src/theme-options.js?v=20261207-3" defer></script>
+    <script src="src/fluid-background.js?v=20261207-4" defer></script>
+    <script src="src/app.js?v=20261207-6" defer></script>
+    <script type="module" src="src/chat.js?v=20261116-4"></script>
+  </head>
+  <body>
+    <div class="app-shell" id="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="home-snow tabs-snow-layer" id="tabs-snow" aria-hidden="true"></div>
+        <a class="brand" href="#" data-page="home" aria-label="Unseen Unblocker home">
+          <span class="brand-image-slot"><img data-icon="Unseen" alt=""></span>
+          <span class="brand-name">Unseen Unblocker</span>
+        </a>
+
+        <div class="sidebar-heading"><span>OPEN TABS</span><button class="new-tab" id="home-button" type="button" aria-label="Open a new Home tab">＋</button></div>
+        <nav class="open-tabs" id="open-tabs" aria-label="Open tabs"></nav>
+
+        <div class="sidebar-heading explore-heading"><span>EXPLORE</span></div>
+        <nav class="side-nav" aria-label="Sections">
+          <button class="nav-item" data-page="games" type="button"><img class="ui-icon asset-icon" data-icon="Games" alt=""><span>Games</span></button>
+          <button class="nav-item" data-page="music" type="button"><img class="ui-icon asset-icon" data-icon="Music" alt=""><span>Music</span><span class="chat-new-badge">NEW</span></button>
+          <button class="nav-item" data-page="chat" type="button"><img class="ui-icon asset-icon" data-icon="Chat" alt=""><span>Chat</span><span class="chat-new-badge">NEW</span></button>
+          <button class="nav-item" data-page="updates" type="button"><span class="updates-nav-icon" aria-hidden="true">✦</span><span>Updates</span><span class="chat-new-badge">NEW</span></button>
+          <button class="nav-item" data-page="links" type="button"><img class="ui-icon asset-icon" data-icon="Links" alt=""><span>Links</span></button>
+          <button class="nav-item" id="settings-button" type="button"><img class="ui-icon asset-icon" data-icon="Settings" alt=""><span>Settings</span></button>
+          <button class="nav-item" data-page="extras" type="button"><span>Extras</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="battery-indicator" id="battery-indicator" aria-live="polite" hidden></div>
+          <div class="sidebar-tip">
+            <span class="sidebar-tip-label">TIP</span>
+            <p id="sidebar-tip" aria-live="polite"></p>
+          </div>
+          <span class="status-dot" aria-hidden="true"></span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar" aria-label="Browser controls">
+          <button class="icon-button mobile-menu" id="menu-button" type="button" aria-label="Open menu" title="Open menu">
+            <svg class="fallback-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="browser-actions">
+            <button class="icon-button" id="back-button" type="button" aria-label="Back" title="Back">
+              <img class="asset-icon" data-icon="Back" alt="">
+            </button>
+            <button class="icon-button" id="forward-button" type="button" aria-label="Forward" title="Forward">
+              <img class="asset-icon" data-icon="Forward" alt="">
+            </button>
+            <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh" title="Refresh">
+              <img class="asset-icon" data-icon="Refresh" alt="">
+            </button>
+            <button class="icon-button" id="about-blank-button" type="button" aria-label="Open Unseen in a new about:blank tab" title="Open in about:blank">
+              <svg class="toolbar-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+            </button>
+            <button class="icon-button" id="fullscreen-button" type="button" aria-label="Enter fullscreen" aria-pressed="false" title="Enter fullscreen">
+              <svg class="toolbar-symbol fullscreen-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+          </div>
+          <label class="address-bar is-disabled" title="Coming soon">
+            <svg class="search-icon fallback-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="address-input" type="search" placeholder="Search or enter website name" autocomplete="off" aria-label="Search or enter website name (coming soon)" title="Coming soon" disabled>
+          </label>
+          <button class="icon-button bookmark-button" id="bookmark-button" type="button" aria-label="Bookmark this page" aria-pressed="false" title="Bookmark this page">
+            <svg class="bookmark-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+          </button>
+        </header>
+
+        <section class="dashboard" id="dashboard" tabindex="-1" aria-label="Unseen Unblocker home">
+          <div class="unseen-home-pattern" aria-hidden="true"></div>
+          <div class="home-snow" id="home-snow" aria-hidden="true"></div>
+          <div class="dashboard-center" id="dashboard-center">
+            <div class="dashboard-logo"><img data-icon="Unseen" alt=""></div>
+            <h1>Unseen</h1>
+            <label class="dashboard-search is-disabled" title="Coming soon">
+              <svg class="fallback-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+              <input id="dashboard-search" type="search" placeholder="Search or enter website name" autocomplete="off" aria-label="Search or enter website name (coming soon)" title="Coming soon" disabled>
+            </label>
+            <nav class="dashboard-links" aria-label="Explore">
+              <button class="dashboard-link" data-page="games" type="button"><span class="link-icon"><img data-icon="Games" alt=""></span><span>Games</span></button>
+              <button class="dashboard-link" data-page="music" type="button"><span class="link-icon"><img data-icon="Music" alt=""></span><span>Music</span><span class="chat-new-badge">NEW</span></button>
+              <button class="dashboard-link" data-page="chat" type="button"><span class="link-icon"><img data-icon="Chat" alt=""></span><span>Chat</span><span class="chat-new-badge">NEW</span></button>
+            </nav>
+            <section class="home-extras" id="home-extras" aria-label="Home extras" hidden>
+              <div class="home-time" id="home-time" hidden>
+                <strong id="home-clock"></strong>
+                <span id="home-date"></span>
+              </div>
+              <section class="home-weather" id="home-weather" aria-label="Local weather" hidden>
+                <span class="weather-symbol" id="weather-symbol" aria-hidden="true">◌</span>
+                <div class="weather-details">
+                  <strong id="weather-location"></strong>
+                  <span id="weather-condition">Weather is loading...</span>
+                  <small id="weather-status" aria-live="polite"></small>
+                </div>
+                <strong class="weather-temperature" id="weather-temperature"></strong>
+                <button class="weather-refresh" id="weather-refresh" type="button" aria-label="Refresh weather" title="Refresh weather">↻</button>
+                <a class="weather-attribution" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+              </section>
+            </section>
+          </div>
+          <section class="updates-screen" id="updates-screen" hidden aria-label="Updates">
+            <header class="updates-heading">
+              <div>
+                <p class="updates-eyebrow">THE UNSEEN CHANGELOG</p>
+                <h2>Updates</h2>
+                <p>Every new drop, all in one place.</p>
+              </div>
+              <span class="updates-live-indicator"><span></span> LIVE BOARD</span>
+            </header>
+            <div class="updates-layout">
+              <nav class="updates-list" id="updates-list" aria-label="Choose an update"></nav>
+              <section class="updates-detail" id="updates-detail" aria-live="polite" aria-label="Selected update">
+                <p class="updates-detail-kicker" id="updates-detail-kicker"></p>
+                <h3 id="updates-detail-title"></h3>
+                <p class="updates-detail-summary" id="updates-detail-summary"></p>
+                <button class="updates-replay-button" id="updates-replay" type="button"><span aria-hidden="true">↻</span> Replay update animation</button>
+                <div class="updates-board" aria-label="Update categories">
+                  <section class="updates-category updates-category-added" aria-labelledby="updates-added-heading">
+                    <h4 id="updates-added-heading"><span></span> Added</h4>
+                    <ul id="updates-added"></ul>
+                  </section>
+                  <section class="updates-category updates-category-fixed" aria-labelledby="updates-fixed-heading">
+                    <h4 id="updates-fixed-heading"><span></span> Fixed</h4>
+                    <ul id="updates-fixed"></ul>
+                  </section>
+                  <section class="updates-category updates-category-removed" aria-labelledby="updates-removed-heading">
+                    <h4 id="updates-removed-heading"><span></span> Removed</h4>
+                    <ul id="updates-removed"></ul>
+                  </section>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section class="theme-screen" id="theme-screen" hidden aria-label="Theme">
+            <header class="theme-heading">
+              <div>
+                <p class="theme-eyebrow">MAKE IT YOURS</p>
+                <h2>Customize Theme</h2>
+                <p>Fine-tune your backgrounds and pointer effects.</p>
+              </div>
+              <span class="theme-heading-mark" aria-hidden="true">✦</span>
+            </header>
+            <div class="theme-customizer-grid">
+              <section class="theme-panel" aria-labelledby="theme-background-heading">
+                <header class="theme-panel-heading">
+                  <span class="theme-panel-icon" aria-hidden="true">◈</span>
+                  <div><h3 id="theme-background-heading">Home background</h3><p>Choose a scene for your Home screen.</p></div>
+                </header>
+                <label class="setting-row" for="home-background">
+                  <span><strong>Background</strong><small>Pick a built-in theme or image.</small></span>
+                  <select id="home-background" class="setting-select"></select>
+                </label>
+                <label class="setting-row" id="home-background-color-row" for="home-background-color" hidden>
+                  <span><strong>Fluid color</strong><small>Choose the color of the moving fluid.</small></span>
+                  <input id="home-background-color" class="setting-color" type="color" value="#427f91" aria-label="Fluid background color">
+                </label>
+                <label class="setting-row" for="limited-time-toggle">
+                  <span><strong>Limited time</strong><small>Snowfall across Home, tabs, Games, and other sections.</small></span>
+                  <input id="limited-time-toggle" type="checkbox">
+                </label>
+                <label class="setting-row" for="snow-speed">
+                  <span><strong>Snow speed</strong><small>Adjust how quickly the snow falls.</small></span>
+                  <span class="theme-snow-speed-control">
+                    <input id="snow-speed" type="range" min="1" max="5" step="1" value="3" aria-label="Snow speed">
+                    <output id="snow-speed-value" for="snow-speed">Normal</output>
+                  </span>
+                </label>
+                <div class="theme-preview-heading">Live preview</div>
+                <div class="dashboard theme-background-preview" id="theme-background-preview" role="img" aria-label="Live preview of the selected Home background">
+                  <div class="unseen-home-pattern" aria-hidden="true"></div>
+                  <div class="home-snow" id="theme-background-preview-snow" aria-hidden="true"></div>
+                  <span class="theme-background-preview-tag">HOME</span>
+                </div>
+              </section>
+              <section class="theme-panel" aria-labelledby="theme-cursor-heading">
+                <header class="theme-panel-heading">
+                  <span class="theme-panel-icon" aria-hidden="true">✧</span>
+                  <div><h3 id="theme-cursor-heading">Cursor effects</h3><p>Shape, color, and click celebrations.</p></div>
+                </header>
+                <label class="setting-row" for="cursor-trail-toggle">
+                  <span><strong>Cursor trail</strong><small>Leave a fading trail as you move.</small></span>
+                  <input id="cursor-trail-toggle" type="checkbox">
+                </label>
+                <label class="setting-row" for="cursor-trail-shape">
+                  <span><strong>Trail shape</strong><small>Choose the particle silhouette.</small></span>
+                  <select id="cursor-trail-shape" class="setting-select"></select>
+                </label>
+                <label class="setting-row" for="cursor-trail-color">
+                  <span><strong>Trail color</strong><small>Choose your trail glow color.</small></span>
+                  <input id="cursor-trail-color" class="setting-color" type="color" value="#aa85ff" aria-label="Cursor trail color">
+                </label>
+                <label class="setting-row" for="cursor-trail-size">
+                  <span><strong>Trail size</strong><small>Adjust the particle scale.</small></span>
+                  <input id="cursor-trail-size" type="range" min="1" max="5" step="1" value="3" aria-label="Cursor trail size">
+                </label>
+                <label class="setting-row" for="confetti-toggle">
+                  <span><strong>Click confetti</strong><small>Explode from each click, then fall and fade.</small></span>
+                  <input id="confetti-toggle" type="checkbox">
+                </label>
+                <label class="setting-row" for="confetti-style">
+                  <span><strong>Click effect</strong><small>Pick the shape of your celebration.</small></span>
+                  <select id="confetti-style" class="setting-select"></select>
+                </label>
+                <label class="setting-row" for="confetti-palette">
+                  <span><strong>Confetti colors</strong><small>Match your mood or trail color.</small></span>
+                  <select id="confetti-palette" class="setting-select"></select>
+                </label>
+              </section>
+              <section class="theme-panel" aria-labelledby="theme-tabs-heading">
+                <header class="theme-panel-heading">
+                  <span class="theme-panel-icon" aria-hidden="true">▤</span>
+                  <div><h3 id="theme-tabs-heading">Open tabs panel</h3><p>Coordinate your browser chrome.</p></div>
+                </header>
+                <label class="setting-row" for="tabs-background">
+                  <span><strong>Panel style</strong><small>Choose a look for your open tabs.</small></span>
+                  <select id="tabs-background" class="setting-select"></select>
+                </label>
+                <label class="setting-row" for="tabs-background-color">
+                  <span><strong>Panel accent</strong><small>Used for the panel accent and its fluid color.</small></span>
+                  <input id="tabs-background-color" class="setting-color" type="color" value="#8064d8" aria-label="Open tabs panel and fluid color">
+                </label>
+                <label class="setting-row" for="site-font">
+                  <span><strong>Site font</strong><small>Change the font used throughout Unseen.</small></span>
+                  <select id="site-font" class="setting-select"></select>
+                </label>
+              </section>
+            </div>
+          </section>
+          <section class="coming-screen" id="coming-screen" hidden aria-live="polite">
+            <img class="coming-icon" id="coming-icon" alt="">
+            <h2 id="coming-title"></h2>
+            <div class="coming-sign">COMING SOON</div>
+          </section>
+          <section class="games-screen" id="games-screen" hidden aria-label="Games">
+            <div class="games-catalog" id="games-catalog">
+              <header class="games-heading">
+                <h2>Games</h2>
+                <p>Choose a game to play.</p>
+                <div class="games-controls">
+                  <label class="games-search">
+                    <svg class="fallback-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                    <input id="games-search" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games">
+                  </label>
+                  <label class="games-author-filter">
+                    <span class="visually-hidden">Filter games by author</span>
+                    <select id="games-author-filter" aria-label="Filter games by author">
+                      <option value="all">All authors</option>
+                    </select>
+                  </label>
+                </div>
+              </header>
+              <div class="game-grid" id="game-grid"></div>
+              <p class="no-games" id="no-games" hidden>No games match your search.</p>
+            </div>
+            <section class="game-player" id="game-player" hidden aria-label="Game player">
+              <header class="game-player-header">
+                <button class="back-to-games" id="back-to-games" type="button">← <span>All games</span></button>
+                <h2 id="active-game-title"></h2>
+                <div class="game-player-actions">
+                  <button class="game-player-action" id="game-about-blank" type="button" title="Open this game in a new about:blank tab">Open game in about:blank</button>
+                  <button class="game-player-action" id="game-fullscreen" type="button" aria-pressed="false">Fullscreen</button>
+                </div>
+              </header>
+              <iframe
+                class="game-frame"
+                id="game-frame"
+                title="Game"
+                allow="autoplay; fullscreen; gamepad"
+                sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups"
+              ></iframe>
+            </section>
+          </section>
+          <section class="music-screen" id="music-screen" hidden aria-label="Music">
+            <section class="music-taste-screen" id="music-taste-screen" hidden aria-labelledby="music-taste-heading">
+              <div class="music-taste-card">
+                <p class="music-eyebrow">MAKE IT YOURS</p>
+                <h2 id="music-taste-heading">What do you like to listen to?</h2>
+                <p>Save styles for future recommendations. The local tracks are not genre-tagged yet, so the library stays unfiltered.</p>
+                <form id="music-taste-form">
+                  <fieldset class="music-taste-options">
+                    <legend class="visually-hidden">Choose music styles</legend>
+                    <label><input type="checkbox" value="hip-hop"><span>Hip-hop</span></label>
+                    <label><input type="checkbox" value="r-and-b"><span>R&amp;B</span></label>
+                    <label><input type="checkbox" value="pop"><span>Pop</span></label>
+                    <label><input type="checkbox" value="electronic"><span>Electronic</span></label>
+                    <label><input type="checkbox" value="rock"><span>Rock</span></label>
+                    <label><input type="checkbox" value="lo-fi"><span>Lo-fi</span></label>
+                    <label><input type="checkbox" value="jazz"><span>Jazz</span></label>
+                    <label><input type="checkbox" value="soundtracks"><span>Soundtracks</span></label>
+                  </fieldset>
+                  <p class="music-status" id="music-taste-status" role="status" aria-live="polite"></p>
+                  <div class="music-taste-actions">
+                    <button class="music-primary-button" type="submit">Save my taste</button>
+                    <button class="music-quiet-button" id="music-taste-skip" type="button">Skip</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+            <section class="music-workspace" id="music-workspace" hidden>
+              <header class="music-page-heading">
+                <div>
+                  <p class="music-eyebrow">YOUR LOCAL MUSIC</p>
+                  <h2>Music</h2>
+                  <p class="music-taste-summary" id="music-taste-summary"></p>
+                </div>
+                <button class="music-quiet-button" id="music-preferences-button" type="button">Listening taste</button>
+              </header>
+              <label class="music-search">
+                <span class="visually-hidden">Search songs</span>
+                <svg class="fallback-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                <input id="music-search" type="search" placeholder="Search songs or artists..." autocomplete="off" aria-label="Search songs or artists">
+              </label>
+              <div class="music-layout">
+                <section class="music-player-card" aria-label="Music player">
+                  <div class="music-now-playing">
+                    <div class="music-cover">
+                      <span class="music-cover-mark" aria-hidden="true">♫</span>
+                      <canvas class="music-visualizer" id="music-visualizer" aria-label="Audio visualizer"></canvas>
+                    </div>
+                    <div class="music-track-info">
+                      <p class="music-eyebrow">NOW PLAYING</p>
+                      <h3 id="music-current-title">Choose a song</h3>
+                      <p id="music-current-artist">Your local library is ready</p>
+                      <small id="music-current-stats">0 listens · --:--</small>
+                    </div>
+                    <button class="music-like-button" id="music-current-like" type="button" aria-label="Like current song" aria-pressed="false" title="Like song">♡</button>
+                  </div>
+                  <div class="music-visualizer-row">
+                    <span>VISUALIZER</span>
+                    <label>
+                      <span class="visually-hidden">Choose visualizer</span>
+                      <select id="music-visualizer-mode" aria-label="Choose audio visualizer">
+                        <option value="wave">Waveform</option>
+                        <option value="spectrum">Spectrum</option>
+                        <option value="spectrogram">Spectrogram</option>
+                        <option value="off">Off</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="music-timeline">
+                    <div class="music-seek-wrap">
+                      <canvas id="music-waveform" aria-hidden="true"></canvas>
+                      <input id="music-seek" type="range" min="0" max="1000" value="0" aria-label="Seek through song">
+                    </div>
+                    <div class="music-time-labels">
+                      <span id="music-time-current">0:00</span>
+                      <span id="music-duration">--:--</span>
+                    </div>
+                  </div>
+                  <div class="music-transport">
+                    <button class="music-transport-button" id="music-shuffle" type="button" aria-pressed="false" title="Shuffle off" aria-label="Turn shuffle on">⤨</button>
+                    <button class="music-transport-button" id="music-previous" type="button" aria-label="Previous song" title="Previous song">|◀</button>
+                    <button class="music-transport-button music-skip-button" id="music-back-10" type="button" aria-label="Back 10 seconds" title="Back 10 seconds">−10</button>
+                    <button class="music-play-button" id="music-play" type="button" aria-label="Play" title="Play">▶</button>
+                    <button class="music-transport-button music-skip-button" id="music-forward-10" type="button" aria-label="Forward 10 seconds" title="Forward 10 seconds">+10</button>
+                    <button class="music-transport-button" id="music-next" type="button" aria-label="Next song" title="Next song">▶|</button>
+                    <button class="music-transport-button" id="music-repeat" type="button" aria-pressed="false" title="Repeat off" aria-label="Change repeat mode">↻</button>
+                  </div>
+                  <div class="music-volume-row">
+                    <span aria-hidden="true">◖</span>
+                    <label class="visually-hidden" for="music-volume">Volume</label>
+                    <input id="music-volume" type="range" min="0" max="100" value="75" aria-label="Volume">
+                    <span id="music-volume-value">75%</span>
+                  </div>
+                  <div class="music-audio-options">
+                    <label class="music-option">
+                      <span>Speed</span>
+                      <select id="music-speed" aria-label="Playback speed">
+                        <option value="0.75">0.75×</option>
+                        <option value="0.9">0.9×</option>
+                        <option value="1" selected>1×</option>
+                        <option value="1.1">1.1×</option>
+                        <option value="1.25">1.25×</option>
+                        <option value="1.5">1.5×</option>
+                        <option value="1.75">1.75×</option>
+                        <option value="2">2×</option>
+                      </select>
+                    </label>
+                    <label class="music-option">
+                      <span>Audio effect</span>
+                      <select id="music-effect" aria-label="Audio effect">
+                        <option value="original">Original</option>
+                        <option value="warm">Warm</option>
+                        <option value="bright">Bright</option>
+                        <option value="lofi">Lo-fi</option>
+                        <option value="echo">Echo</option>
+                        <option value="vocal">Vocal clarity</option>
+                      </select>
+                    </label>
+                    <label class="music-toggle-option">
+                      <input id="music-pitch-follow" type="checkbox">
+                      <span>Pitch follows speed</span>
+                    </label>
+                    <label class="music-toggle-option">
+                      <input id="music-bass-boost" type="checkbox">
+                      <span>Bass boost</span>
+                    </label>
+                    <label class="music-option">
+                      <span>Sleep timer</span>
+                      <select id="music-sleep-timer" aria-label="Sleep timer">
+                        <option value="0">Off</option>
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60">60 minutes</option>
+                      </select>
+                    </label>
+                  </div>
+                  <p class="music-status" id="music-status" role="status" aria-live="polite">Ready to play local MP3s.</p>
+                  <audio id="music-audio" preload="metadata"></audio>
+                </section>
+                <section class="music-library-card" aria-label="Song library">
+                  <header class="music-library-heading">
+                    <div>
+                      <p class="music-eyebrow">YOUR COLLECTION</p>
+                      <h3>Library <small id="music-song-count"></small></h3>
+                    </div>
+                    <select id="music-library-filter" aria-label="Choose library view">
+                      <option value="all">All songs</option>
+                      <option value="liked">Liked songs</option>
+                    </select>
+                  </header>
+                  <form class="music-playlist-form" id="music-playlist-form">
+                    <label class="visually-hidden" for="music-playlist-name">New playlist name</label>
+                    <input id="music-playlist-name" type="text" maxlength="48" placeholder="New playlist name" autocomplete="off">
+                    <button class="music-quiet-button" type="submit">Create playlist</button>
+                  </form>
+                  <div class="music-library-tools">
+                    <label class="music-playlist-target">
+                      <span>Add songs to</span>
+                      <select id="music-playlist-target" aria-label="Playlist to add songs to">
+                        <option value="">Select playlist</option>
+                      </select>
+                    </label>
+                    <button class="music-quiet-button music-delete-playlist" id="music-delete-playlist" type="button" hidden>Delete playlist</button>
+                  </div>
+                  <p class="music-library-message" id="music-library-message" role="status" aria-live="polite"></p>
+                  <div class="music-track-list" id="music-track-list"></div>
+                  <p class="music-library-empty" id="music-library-empty" hidden></p>
+                  <p class="music-library-note">MP3 files are read from <code>assets/sounds/music</code>.</p>
+                </section>
+              </div>
+            </section>
+          </section>
+          <section class="links-screen" id="links-screen" hidden aria-label="Links">
+            <nav class="links-subtabs" role="tablist" aria-label="Links sections">
+              <button class="links-subtab is-active" id="links-browse-tab" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="links-browse-panel">Links</button>
+              <button class="links-subtab" id="link-vault-tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="link-vault-panel">Link Vault</button>
+            </nav>
+            <section class="links-tab-panel" id="links-browse-panel" role="tabpanel" aria-labelledby="links-browse-tab">
+              <header class="links-results-heading">
+                <div>
+                  <p class="links-eyebrow">CURATED COLLECTION</p>
+                  <h2>Links</h2>
+                </div>
+              </header>
+              <div class="links-controls">
+                <label class="links-search">
+                  <span class="visually-hidden">Search links</span>
+                  <input id="links-search" type="search" placeholder="Search links..." autocomplete="off" aria-label="Search links">
+                </label>
+                <label class="links-filter">
+                  <span class="visually-hidden">Filter by proxy</span>
+                  <select id="links-type-filter" aria-label="Filter links by proxy">
+                    <option value="all">All proxies</option>
+                  </select>
+                </label>
+                <p class="links-count" id="links-count" aria-live="polite"></p>
+              </div>
+              <section class="links-selected-detail" id="links-selected-detail" aria-live="polite" hidden></section>
+              <div class="links-result-groups" id="links-result-groups"></div>
+              <p class="links-no-results" id="links-no-results" hidden>No links match your filters.</p>
+            </section>
+            <section class="links-tab-panel" id="link-vault-panel" role="tabpanel" aria-labelledby="link-vault-tab" hidden>
+              <header class="links-results-heading">
+                <div>
+                  <p class="links-eyebrow">SAVED ON THIS DEVICE</p>
+                  <h2>Link Vault</h2>
+                </div>
+              </header>
+              <form class="links-add-form" id="link-vault-form">
+                <label>
+                  <span>Link name</span>
+                  <input id="link-vault-name" name="name" type="text" placeholder="Example: YouTube" required maxlength="80">
+                </label>
+                <label>
+                  <span>URL</span>
+                  <input id="link-vault-url" name="url" type="text" inputmode="url" placeholder="https://example.com" required>
+                </label>
+                <label class="link-vault-icon-field">
+                  <span>Icon</span>
+                  <span class="link-vault-icon-control">
+                    <img id="link-vault-icon-preview" src="" alt="">
+                    <select id="link-vault-icon" name="icon" required></select>
+                  </span>
+                </label>
+                <button class="links-primary-button" type="submit">Save link</button>
+              </form>
+              <p class="links-add-hint" id="link-vault-status" aria-live="polite">Vault links are saved only in this browser.</p>
+              <div class="link-vault-list" id="link-vault-list"></div>
+            </section>
+          </section>
+          <section class="extras-screen" id="extras-screen" hidden aria-label="Extras">
+            <div class="extras-hub" id="extras-hub">
+              <header class="extras-page-heading">
+                <p class="links-eyebrow">TOOLS & UTILITIES</p>
+                <h2>Extras</h2>
+                <p>Quick tools for your browsing session.</p>
+              </header>
+              <div class="extras-tool-grid">
+                <button class="extras-tool-card" data-extra-tool="calculator" type="button">
+                  <span class="extras-tool-symbol" aria-hidden="true">±</span>
+                  <strong>Calculator</strong>
+                  <small>Basic arithmetic, right in your tab.</small>
+                </button>
+                <button class="extras-tool-card" data-extra-tool="bug-report" type="button">
+                  <span class="extras-tool-symbol" aria-hidden="true">!</span>
+                  <strong>Bug reports</strong>
+                  <small>Prepare a report to copy and share.</small>
+                </button>
+              </div>
+            </div>
+            <section class="extras-tool-view" id="calculator-tool" hidden aria-label="Calculator">
+              <header class="extras-tool-header">
+                <button class="extras-back-button" data-extras-home type="button">← Extras</button>
+                <h2>Calculator</h2>
+              </header>
+              <div class="calculator">
+                <output class="calculator-display" id="calculator-display" aria-live="polite">0</output>
+                <div class="calculator-keys">
+                  <button class="calc-key calc-key-muted" data-calc="clear" type="button">C</button>
+                  <button class="calc-key calc-key-muted" data-calc="sign" type="button">±</button>
+                  <button class="calc-key calc-key-muted" data-calc="backspace" type="button" aria-label="Backspace">⌫</button>
+                  <button class="calc-key calc-key-operator" data-calc="divide" type="button">÷</button>
+                  <button class="calc-key" data-calc="7" type="button">7</button>
+                  <button class="calc-key" data-calc="8" type="button">8</button>
+                  <button class="calc-key" data-calc="9" type="button">9</button>
+                  <button class="calc-key calc-key-operator" data-calc="multiply" type="button">×</button>
+                  <button class="calc-key" data-calc="4" type="button">4</button>
+                  <button class="calc-key" data-calc="5" type="button">5</button>
+                  <button class="calc-key" data-calc="6" type="button">6</button>
+                  <button class="calc-key calc-key-operator" data-calc="subtract" type="button">−</button>
+                  <button class="calc-key" data-calc="1" type="button">1</button>
+                  <button class="calc-key" data-calc="2" type="button">2</button>
+                  <button class="calc-key" data-calc="3" type="button">3</button>
+                  <button class="calc-key calc-key-operator" data-calc="add" type="button">+</button>
+                  <button class="calc-key calc-key-zero" data-calc="0" type="button">0</button>
+                  <button class="calc-key" data-calc="decimal" type="button">.</button>
+                  <button class="calc-key calc-key-equals" data-calc="equals" type="button">=</button>
+                </div>
+              </div>
+            </section>
+            <section class="extras-tool-view" id="bug-report-tool" hidden aria-label="Bug report">
+              <header class="extras-tool-header">
+                <button class="extras-back-button" data-extras-home type="button">← Extras</button>
+                <h2>Bug report</h2>
+              </header>
+              <form class="bug-report-form" id="bug-report-form">
+                <p>Describe what happened and prepare a report to copy. Reports are not sent automatically.</p>
+                <label for="bug-report-description">What went wrong?</label>
+                <textarea id="bug-report-description" rows="5" required maxlength="2000" placeholder="Include what you clicked and what you expected to happen."></textarea>
+                <label for="bug-report-page">Where did it happen?</label>
+                <select id="bug-report-page" class="setting-select">
+                  <option value="Home">Home</option>
+                  <option value="Games">Games</option>
+                  <option value="Links">Links</option>
+                  <option value="Extras">Extras</option>
+                  <option value="Other">Other</option>
+                </select>
+                <button class="links-primary-button" type="submit">Prepare report</button>
+              </form>
+              <div class="bug-report-result" id="bug-report-result" hidden>
+                <pre id="bug-report-text"></pre>
+                <button class="links-secondary-button" id="copy-bug-report" type="button">Copy report</button>
+                <p class="bug-report-copy-status" id="bug-report-copy-status" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+          </section>
+          <section class="chat-screen" id="chat-screen" hidden aria-label="Chat">
+            <section class="chat-setup" id="chat-setup">
+              <p class="links-eyebrow">UNSEEN COMMUNITY</p>
+              <h2>Connect your Supabase project</h2>
+              <p>Put your project URL and <strong>anon/public</strong> key into the constants at the top of <code>src/chat.js</code>, then reload. Never put a service-role key in browser code.</p>
+              <p class="chat-help">If those values are already set, check that your host serves <code>/src/chat.js</code> as JavaScript instead of redirecting it to an HTML error page.</p>
+              <p class="chat-help">You also need the database setup in README.md. For GIF search, add a GIPHY API key to the same file.</p>
+            </section>
+            <p class="chat-status" id="chat-status" role="status" aria-live="polite"></p>
+            <section class="chat-auth" id="chat-auth" hidden>
+              <section class="chat-auth-card">
+                <p class="links-eyebrow">UNSEEN COMMUNITY</p>
+                <h2 id="chat-auth-title">Sign in</h2>
+                <form id="chat-auth-form" class="chat-form">
+                  <div id="chat-username-field" hidden>
+                    <label for="chat-username">Username</label>
+                    <input id="chat-username" name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username">
+                    <small>3–24 letters, numbers, or underscores. Use Steezy only for the owner account during private setup.</small>
+                    <label for="chat-signup-bio">Bio (optional)</label>
+                    <textarea id="chat-signup-bio" name="bio" maxlength="280" rows="3" placeholder="A little about you"></textarea>
+                  </div>
+                  <label id="chat-email-label" for="chat-email">Email or Username</label>
+                  <input id="chat-email" name="identifier" type="text" required autocomplete="username" placeholder="Email or username">
+                  <small id="chat-email-help" hidden>Email is optional. Accounts without an email cannot use email-based password recovery.</small>
+                  <label for="chat-password">Password</label>
+                  <input id="chat-password" name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password">
+                  <button class="links-primary-button" id="chat-auth-submit" type="submit">Sign in</button>
+                </form>
+                <button class="chat-text-button" id="chat-auth-toggle" type="button">Create an account</button>
+              </section>
+            </section>
+            <section class="chat-room" id="chat-room" hidden>
+              <aside class="chat-server-rail" aria-label="Servers">
+                <button class="chat-server-icon is-active" type="button" aria-label="Unseen Community" title="Unseen Community">UC</button>
+                <span class="chat-server-name">Unseen Community</span>
+              </aside>
+              <aside class="chat-sidebar" aria-label="Unseen Community navigation">
+                <header class="chat-server-heading">
+                  <strong>Unseen Community</strong>
+                  <span>One community server</span>
+                </header>
+                <section class="chat-nav-section">
+                  <div class="chat-section-heading">
+                    <h3>TEXT CHANNELS</h3>
+                    <button class="chat-icon-button" id="chat-create-channel-toggle" type="button" aria-label="Create channel" title="Create channel" hidden>＋</button>
+                  </div>
+                  <form id="chat-create-channel-form" class="chat-inline-form" hidden>
+                    <input id="chat-channel-name" type="text" maxlength="32" pattern="[A-Za-z0-9_-]+" placeholder="channel-name" aria-label="New channel name" required>
+                    <button class="chat-icon-button" type="submit" aria-label="Add channel">＋</button>
+                  </form>
+                  <nav id="chat-channel-list" class="chat-channel-list" aria-label="Text channels"></nav>
+                </section>
+                <section class="chat-nav-section chat-social-section">
+                  <div class="chat-section-heading">
+                    <h3>DIRECT MESSAGES</h3>
+                    <button class="chat-icon-button" id="chat-add-friend-toggle" type="button" aria-label="Add friend" title="Add friend">＋</button>
+                  </div>
+                  <form id="chat-add-friend-form" class="chat-inline-form" hidden>
+                    <input id="chat-friend-username" type="text" maxlength="24" placeholder="Username" aria-label="Friend username" required>
+                    <button class="chat-icon-button" type="submit" aria-label="Send friend request">＋</button>
+                  </form>
+                  <div class="chat-subsection-heading">FRIEND REQUESTS</div>
+                  <div id="chat-friend-requests" class="chat-friend-list"></div>
+                  <div class="chat-subsection-heading">FRIENDS</div>
+                  <nav id="chat-friend-list" class="chat-friend-list" aria-label="Friends"></nav>
+                  <div class="chat-section-heading chat-group-heading">
+                    <div class="chat-subsection-heading">GROUP CHATS</div>
+                    <button class="chat-icon-button" id="chat-create-group-toggle" type="button" aria-label="Create group chat" title="Create group chat">＋</button>
+                  </div>
+                  <form id="chat-create-group-form" class="chat-group-form" hidden>
+                    <label for="chat-group-name">Group name</label>
+                    <input id="chat-group-name" type="text" maxlength="48" placeholder="Study group" required>
+                    <details class="chat-group-friend-picker">
+                      <summary id="chat-group-friend-picker-label">Choose friends</summary>
+                      <div id="chat-group-friends" class="chat-group-friends"></div>
+                      <button class="chat-secondary-button" id="chat-group-add-selected" type="button">Add selected</button>
+                    </details>
+                    <div class="chat-selected-friends" id="chat-selected-friends" aria-live="polite"></div>
+                    <button class="links-primary-button" type="submit">Create group</button>
+                  </form>
+                  <nav id="chat-group-list" class="chat-friend-list" aria-label="Group chats"></nav>
+                </section>
+                <section class="chat-owner-panel" id="chat-owner-panel" hidden>
+                  <details>
+                    <summary>Owner moderation</summary>
+                    <p>Review member profiles, warn, mute, or ban. Actions are logged in the chat with a reason and, when relevant, a duration.</p>
+                    <div class="chat-member-list" id="chat-member-list"></div>
+                  </details>
+                </section>
+              </aside>
+              <section class="chat-main" aria-label="Chat conversation">
+                <header class="chat-room-heading">
+                  <div>
+                    <p class="chat-room-eyebrow" id="chat-room-context">UNSEEN COMMUNITY</p>
+                    <h2 id="chat-active-title"># general</h2>
+                  </div>
+                  <div class="chat-heading-actions">
+                    <span class="chat-connection" id="chat-connection" aria-live="polite">Connecting...</span>
+                    <button class="chat-text-button" id="chat-signout" type="button">Sign out</button>
+                  </div>
+                </header>
+                <section class="chat-active-conversation" id="chat-active-conversation" hidden aria-label="Conversation">
+                  <div class="chat-conversation-scroll">
+                    <ol class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Messages"></ol>
+                  </div>
+                  <div class="chat-composer">
+                    <div class="chat-gif-preview" id="chat-gif-preview" hidden>
+                      <img id="chat-gif-preview-image" alt="">
+                      <span id="chat-gif-preview-label"></span>
+                      <button class="chat-icon-button" id="chat-remove-gif" type="button" aria-label="Remove selected GIF">×</button>
+                    </div>
+                    <div class="chat-gif-picker" id="chat-gif-picker" hidden>
+                      <form id="chat-gif-search-form" class="chat-gif-search">
+                        <input id="chat-gif-search-input" type="search" placeholder="Search GIPHY" aria-label="Search GIFs">
+                        <button class="links-primary-button" type="submit">Search</button>
+                      </form>
+                      <div id="chat-gif-results" class="chat-gif-results" aria-live="polite"></div>
+                      <small>GIFs provided by GIPHY. No image uploads are supported.</small>
+                    </div>
+                    <div class="chat-emoji-picker" id="chat-emoji-picker" hidden aria-label="Emoji">
+                      <button type="button" data-chat-emoji="😀">😀</button>
+                      <button type="button" data-chat-emoji="😂">😂</button>
+                      <button type="button" data-chat-emoji="🥹">🥹</button>
+                      <button type="button" data-chat-emoji="😍">😍</button>
+                      <button type="button" data-chat-emoji="😎">😎</button>
+                      <button type="button" data-chat-emoji="😭">😭</button>
+                      <button type="button" data-chat-emoji="🤔">🤔</button>
+                      <button type="button" data-chat-emoji="🙌">🙌</button>
+                      <button type="button" data-chat-emoji="👏">👏</button>
+                      <button type="button" data-chat-emoji="❤️">❤️</button>
+                      <button type="button" data-chat-emoji="🔥">🔥</button>
+                      <button type="button" data-chat-emoji="🎉">🎉</button>
+                    </div>
+                    <form id="chat-message-form" class="chat-message-form">
+                      <button class="chat-composer-tool" id="chat-emoji-toggle" type="button" aria-label="Add emoji" title="Add emoji">☺</button>
+                      <button class="chat-composer-tool chat-gif-toggle" id="chat-gif-toggle" type="button" aria-label="Add a GIF" title="Add a GIF">GIF</button>
+                      <label class="visually-hidden" for="chat-message-input">Message</label>
+                      <input id="chat-message-input" name="message" type="text" maxlength="1000" placeholder="Message #general" autocomplete="off">
+                      <button class="chat-send-button" id="chat-send-button" type="submit" aria-label="Send message" title="Send message">➤</button>
+                    </form>
+                  </div>
+                </section>
+                <p class="chat-room-status" id="chat-room-status" role="status" aria-live="polite"></p>
+              </section>
+            </section>
+          </section>
+          <span class="dashboard-caption">UNSEEN UNBLOCKER</span>
+        </section>
+      </main>
+    </div>
+
+    <aside class="music-mini-player" id="music-mini-player" aria-label="Mini music player" hidden>
+      <header class="music-mini-heading">
+        <div>
+          <p class="music-eyebrow">NOW PLAYING</p>
+          <strong id="music-mini-title">Choose a song</strong>
+          <small id="music-mini-artist">Local library</small>
+        </div>
+        <button class="music-mini-close" id="music-mini-close" type="button" aria-label="Close mini player" title="Close">×</button>
+      </header>
+      <div class="music-mini-controls">
+        <button id="music-mini-previous" type="button" aria-label="Previous song" title="Previous song">|◀</button>
+        <button id="music-mini-play" type="button" aria-label="Play" title="Play">▶</button>
+        <button id="music-mini-next" type="button" aria-label="Next song" title="Next song">▶|</button>
+        <button class="music-mini-open" id="music-mini-open" data-page="music" type="button">Open Music</button>
+      </div>
+      <div class="music-mini-progress">
+        <span id="music-mini-time">0:00</span>
+        <input id="music-mini-seek" type="range" min="0" max="1000" value="0" aria-label="Mini player seek">
+        <span id="music-mini-duration">--:--</span>
+      </div>
+    </aside>
+    <aside class="controls-hint" id="controls-hint" role="status" aria-label="Keyboard control" hidden>
+      <kbd>TAB</kbd>
+      <span>Show/Hide Dashboard</span>
+    </aside>
+    <div class="intro" id="intro" aria-label="UNSEEN (BETA V1)" hidden>
+      <span class="intro-orbit intro-orbit-one" aria-hidden="true"></span>
+      <span class="intro-orbit intro-orbit-two" aria-hidden="true"></span>
+      <div class="intro-lockup">
+        <span class="intro-kicker">WELCOME TO</span>
+        <span class="intro-logo"><img data-icon="Unseen" alt=""></span>
+        <span class="intro-title" id="intro-title">UNSEEN</span>
+        <span class="intro-version" id="intro-version">(BETA V1)</span>
+        <span class="intro-status" id="intro-status">Starting up...</span>
+        <span class="intro-progress" aria-hidden="true"><span></span></span>
+      </div>
+    </div>
+    <div class="notification-stack" id="notification-stack" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+    <dialog class="startup-dialog" id="startup-dialog" aria-labelledby="startup-title">
+      <span class="startup-mark" aria-hidden="true">U</span>
+      <h2 id="startup-title">Welcome to Unseen</h2>
+      <p>Would you like to open Unseen in a new about:blank tab?</p>
+      <div class="startup-actions">
+        <button class="startup-secondary" id="continue-here" type="button">Continue here</button>
+        <button class="startup-primary" id="open-about-blank" type="button">Open in about:blank</button>
+      </div>
+    </dialog>
+    <dialog class="updates-spotlight" id="updates-spotlight" aria-labelledby="updates-spotlight-title">
+      <button class="dialog-close" id="updates-spotlight-close" type="button" aria-label="Close updates">×</button>
+      <div class="updates-spotlight-topline"><span class="updates-spotlight-spark" aria-hidden="true">✦</span><span>UNSEEN UPDATE BOARD</span><span class="updates-spotlight-edition">01</span></div>
+      <section class="updates-spotlight-slide updates-spotlight-trailer" id="updates-spotlight-trailer">
+        <p class="updates-spotlight-kicker">A NEW ERA STARTS NOW</p>
+        <h2 id="updates-spotlight-title">The Biggest<br><span>Upgrade Yet</span></h2>
+        <p class="updates-spotlight-copy">100+ new games. New backgrounds. Working links. Link Vault saving. And more.</p>
+        <div class="updates-trailer-stamp" aria-hidden="true"><strong>100<span>+</span></strong><span>NEW</span><span>GAMES</span></div>
+      </section>
+      <section class="updates-spotlight-slide updates-spotlight-board" id="updates-spotlight-board" hidden>
+        <p class="updates-spotlight-kicker">UPDATE 01 <span>•</span> THE CHANGELOG</p>
+        <h2>What’s in the upgrade</h2>
+        <div class="updates-spotlight-items">
+          <p class="updates-spotlight-added"><span>ADDED</span>100+ new games</p>
+          <p class="updates-spotlight-added"><span>ADDED</span>New Backgrounds</p>
+          <p class="updates-spotlight-added"><span>ADDED</span>Working links &amp; Link Vault saving</p>
+          <p class="updates-spotlight-added"><span>ADDED</span>Many more upgrades</p>
+          <p class="updates-spotlight-fixed"><span>FIXED</span>Background flickering and screen spinning</p>
+        </div>
+        <button class="updates-spotlight-open" id="updates-spotlight-open" type="button">Explore the full board <span aria-hidden="true">→</span></button>
+      </section>
+      <footer class="updates-spotlight-controls">
+        <button class="updates-arrow" id="updates-spotlight-previous" type="button" aria-label="Previous update panel" disabled>←</button>
+        <span id="updates-spotlight-page" aria-live="polite">01 / 02</span>
+        <button class="updates-arrow" id="updates-spotlight-next" type="button" aria-label="Next update panel">→</button>
+      </footer>
+    </dialog>
+    <dialog class="chat-dialog chat-profile-dialog" id="chat-profile-dialog" aria-labelledby="chat-profile-username">
+      <button class="dialog-close" id="chat-profile-close" type="button" aria-label="Close profile">×</button>
+      <span class="chat-profile-avatar" id="chat-profile-avatar" aria-hidden="true">?</span>
+      <p class="chat-dialog-eyebrow">CHAT PROFILE</p>
+      <p class="chat-profile-label">Username</p>
+      <h2 id="chat-profile-username"></h2>
+      <p class="chat-profile-label">Bio</p>
+      <p class="chat-profile-bio" id="chat-profile-bio"></p>
+      <form class="chat-profile-bio-form" id="chat-profile-bio-form" hidden>
+        <label for="chat-profile-bio-input">Bio</label>
+        <textarea id="chat-profile-bio-input" maxlength="280" rows="4" placeholder="A little about you"></textarea>
+        <button class="startup-primary" type="submit">Save bio</button>
+      </form>
+      <p class="chat-dialog-status" id="chat-profile-status" role="status" aria-live="polite"></p>
+      <div class="startup-actions">
+        <button class="startup-secondary" id="chat-profile-edit" type="button" hidden>Edit bio</button>
+        <button class="startup-secondary" id="chat-profile-secondary" type="button" hidden></button>
+        <button class="startup-primary" id="chat-profile-action" type="button"></button>
+      </div>
+    </dialog>
+    <dialog class="chat-dialog chat-moderation-dialog" id="chat-moderation-dialog" aria-labelledby="chat-moderation-title">
+      <button class="dialog-close" id="chat-moderation-close" type="button" aria-label="Close moderation">×</button>
+      <p class="chat-dialog-eyebrow">OWNER MODERATION</p>
+      <h2 id="chat-moderation-title">Moderate member</h2>
+      <p class="chat-moderation-member" id="chat-moderation-member"></p>
+      <form class="chat-moderation-form" id="chat-moderation-form">
+        <label for="chat-moderation-action">Action</label>
+        <select id="chat-moderation-action" required>
+          <option value="ban">Ban</option>
+          <option value="mute">Mute</option>
+          <option value="warn">Warn</option>
+          <option value="unban">Unban</option>
+          <option value="unmute">Unmute</option>
+        </select>
+        <div id="chat-moderation-duration-field">
+          <label for="chat-moderation-duration">Duration</label>
+          <select id="chat-moderation-duration">
+            <option value="">Permanent</option>
+            <option value="60">1 hour</option>
+            <option value="720">12 hours</option>
+            <option value="1440">1 day</option>
+            <option value="10080">7 days</option>
+            <option value="43200">30 days</option>
+            <option value="525600">1 year</option>
+          </select>
+        </div>
+        <label for="chat-moderation-reason">Reason (required)</label>
+        <textarea id="chat-moderation-reason" maxlength="500" rows="4" required placeholder="Explain why this action is being taken"></textarea>
+        <button class="startup-primary" type="submit">Record action</button>
+      </form>
+      <p class="chat-dialog-status" id="chat-moderation-status" role="status" aria-live="polite"></p>
+    </dialog>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <button class="dialog-close" id="settings-close" type="button" aria-label="Close settings">×</button>
+      <img class="settings-logo asset-icon" data-icon="Settings" alt="">
+      <h2 id="settings-title">Settings</h2>
+      <button class="settings-extras-button" id="customize-theme-button" type="button">Customize Theme <span aria-hidden="true">→</span></button>
+      <button class="settings-extras-button" id="settings-extras" type="button">Extras <span aria-hidden="true">→</span></button>
+      <label class="setting-row" for="startup-page">
+        <span><strong>Startup page</strong><small>Choose which section opens after the intro.</small></span>
+        <select id="startup-page" class="setting-select">
+          <option value="home">Home</option>
+          <option value="games">Games</option>
+        </select>
+      </label>
+      <div class="setting-row setting-mask-row">
+        <span id="tab-mask-title"><strong>Tab name and icon</strong><small>Choose how Unseen appears in your browser tab.</small></span>
+        <div class="mask-picker" id="mask-picker">
+          <button
+            class="mask-picker-button"
+            id="mask-picker-button"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-labelledby="tab-mask-title mask-selected-name"
+          >
+            <img id="mask-selected-icon" src="assets/img/favicons/Sitelogo.png" alt="">
+            <span id="mask-selected-name">Unseen</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+          <div class="mask-options" id="mask-options" role="listbox" aria-labelledby="tab-mask-title" hidden></div>
+        </div>
+      </div>
+      <label class="setting-row" for="notice-toggle">
+        <span><strong>Show project notice</strong><small>Show the work-in-progress message after the intro.</small></span>
+        <input id="notice-toggle" type="checkbox">
+      </label>
+      <label class="setting-row" for="notifications-toggle">
+        <span><strong>Notifications</strong><small>Show alerts and time notifications.</small></span>
+        <input id="notifications-toggle" type="checkbox">
+      </label>
+      <button class="replay-button" id="settings-fullscreen" type="button">Toggle fullscreen</button>
+      <button class="replay-button" id="settings-about-blank" type="button">Open in about:blank</button>
+      <button class="replay-button" id="replay-intro" type="button">Replay intro</button>
+    </dialog>
+    <dialog class="extras-dialog" id="extras-dialog" aria-labelledby="extras-title">
+      <button class="dialog-close" id="extras-close" type="button" aria-label="Close extras">×</button>
+      <p class="extras-eyebrow">PERSONALIZE YOUR HOME</p>
+      <h2 id="extras-title">Extras</h2>
+      <p class="extras-privacy">The city you enter is sent to Open-Meteo for weather. A two-letter country code is also sent if you use one; a country name is matched locally. This app does not read your device location.</p>
+      <label class="setting-row" for="extras-weather-toggle">
+        <span><strong>Show weather on Home</strong><small>Requires a city and country below.</small></span>
+        <input id="extras-weather-toggle" type="checkbox">
+      </label>
+      <div class="extras-location-fields">
+        <label class="extras-field" for="extras-weather-city">
+          <span>City</span>
+          <input id="extras-weather-city" type="text" autocomplete="address-level2" placeholder="e.g. Toronto">
+        </label>
+        <label class="extras-field" for="extras-weather-country">
+          <span>Country</span>
+          <input id="extras-weather-country" type="text" autocomplete="country-name" placeholder="e.g. Canada">
+        </label>
+      </div>
+      <label class="setting-row" for="extras-weather-unit">
+        <span><strong>Temperature units</strong><small>Choose how weather is displayed.</small></span>
+        <select id="extras-weather-unit" class="setting-select">
+          <option value="celsius">Celsius</option>
+          <option value="fahrenheit">Fahrenheit</option>
+        </select>
+      </label>
+      <label class="setting-row" for="extras-clock-toggle">
+        <span><strong>Show clock on Home</strong><small>Display your device's local time.</small></span>
+        <input id="extras-clock-toggle" type="checkbox">
+      </label>
+      <label class="setting-row" for="extras-24-hour">
+        <span><strong>24-hour clock</strong><small>Use 24-hour time when the clock is shown.</small></span>
+        <input id="extras-24-hour" type="checkbox">
+      </label>
+      <label class="setting-row" for="extras-date-toggle">
+        <span><strong>Show date on Home</strong><small>Display today's date.</small></span>
+        <input id="extras-date-toggle" type="checkbox">
+      </label>
+      <label class="setting-row" for="extras-battery-toggle">
+        <span><strong>Show battery percentage</strong><small>Show your device battery above the sidebar tip.</small></span>
+        <input id="extras-battery-toggle" type="checkbox">
+      </label>
+      <p class="extras-status" id="extras-status" role="status" aria-live="polite"></p>
+      <button class="replay-button extras-back-button" id="extras-back" type="button">Back to Settings</button>
+    </dialog>
+    <canvas class="cursor-trail" id="cursor-trail" aria-hidden="true"></canvas>
+  </body>
+</html>
